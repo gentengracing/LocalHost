@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Gym Tracker 1 Bulan</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #111;
+        color: #fff;
+        margin: 0;
+        padding: 0;
+    }
+
+    header {
+        background: #ff5722;
+        padding: 15px;
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    .day {
+        background: #1e1e1e;
+        margin-bottom: 15px;
+        padding: 15px;
+        border-radius: 10px;
+    }
+
+    h3 {
+        margin: 0 0 10px;
+        color: #ff9800;
+    }
+
+    label {
+        display: block;
+        margin: 5px 0;
+    }
+
+    button {
+        background: #ff5722;
+        border: none;
+        padding: 10px 15px;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 20px;
+    }
+
+    button:hover {
+        background: #e64a19;
+    }
+
+    .submit-box {
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    .success {
+        color: lightgreen;
+        margin-top: 10px;
+    }
+</style>
+</head>
+<body>
+
+<header>💪 Gym Tracker 30 Hari</header>
+
+<div class="container" id="gymContainer"></div>
+
+<div class="submit-box">
+    <button onclick="submitData()">Submit Kegiatan 1 Bulan</button>
+    <div id="result" class="success"></div>
+</div>
+
+<script>
+const exercises = [
+    ["Push Up", "Sit Up", "Plank"],
+    ["Pull Up", "Bicep Curl", "Hammer Curl"],
+    ["Squat", "Lunges", "Calf Raise"],
+    ["Rest / Stretching"],
+    ["Bench Press", "Chest Fly", "Dips"],
+    ["Deadlift", "Back Row", "Lat Pulldown"],
+    ["Cardio (Lari / Skipping)"],
+];
+
+const container = document.getElementById("gymContainer");
+
+// Generate 30 hari
+for (let i = 1; i <= 30; i++) {
+    let dayDiv = document.createElement("div");
+    dayDiv.className = "day";
+
+    let title = document.createElement("h3");
+    title.innerText = "Hari " + i;
+
+    dayDiv.appendChild(title);
+
+    let todayExercise = exercises[(i - 1) % exercises.length];
+
+    todayExercise.forEach((ex, index) => {
+        let label = document.createElement("label");
+
+        let checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.id = `day${i}_ex${index}`;
+
+        // Load saved data
+        if (localStorage.getItem(checkbox.id) === "true") {
+            checkbox.checked = true;
+        }
+
+        checkbox.addEventListener("change", () => {
+            localStorage.setItem(checkbox.id, checkbox.checked);
+        });
+
+        label.appendChild(checkbox);
+        label.append(" " + ex);
+
+        dayDiv.appendChild(label);
+    });
+
+    container.appendChild(dayDiv);
+}
+
+// Submit
+function submitData() {
+    let totalChecked = 0;
+
+    for (let i = 1; i <= 30; i++) {
+        let todayExercise = exercises[(i - 1) % exercises.length];
+
+        todayExercise.forEach((_, index) => {
+            let id = `day${i}_ex${index}`;
+            if (localStorage.getItem(id) === "true") {
+                totalChecked++;
+            }
+        });
+    }
+
+    document.getElementById("result").innerText =
+        "✅ Data berhasil disubmit! Total latihan diselesaikan: " + totalChecked;
+}
+</script>
+
+</body>
+</html>
